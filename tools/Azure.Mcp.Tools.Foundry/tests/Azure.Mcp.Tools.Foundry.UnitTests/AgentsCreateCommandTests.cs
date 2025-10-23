@@ -6,6 +6,7 @@ using Azure.Mcp.Core.Models.Command;
 using Azure.Mcp.Core.Options;
 using Azure.Mcp.Tools.Foundry.Commands;
 using Azure.Mcp.Tools.Foundry.Models;
+using Azure.Mcp.Tools.Foundry.Options;
 using Azure.Mcp.Tools.Foundry.Services;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
@@ -29,10 +30,10 @@ public class AgentsCreateCommandTests
     }
 
     [Theory]
-    [InlineData("", "--endpoint")]
-    [InlineData("--endpoint https://test-endpoint.com", "--model-deployment")]
-    [InlineData("--endpoint https://test-endpoint.com --model-deployment modeldeployment", "--agent-name")]
-    [InlineData("--endpoint https://test-endpoint.com --model-deployment modeldeployment --agent-name agentname", "--system-instruction")]
+    [InlineData("", FoundryOptionDefinitions.Endpoint)]
+    [InlineData("--endpoint https://test-endpoint.com", FoundryOptionDefinitions.ModelDeploymentName)]
+    [InlineData("--endpoint https://test-endpoint.com --model-deployment modeldeployment", FoundryOptionDefinitions.AgentName)]
+    [InlineData("--endpoint https://test-endpoint.com --model-deployment modeldeployment --agent-name agentname", FoundryOptionDefinitions.SystemInstruction)]
     public async Task ExecuteAsync_Fails_WhenMissingRequiredParameter(string argsString, string missingArgName)
     {
         var command = new AgentsCreateCommand();
